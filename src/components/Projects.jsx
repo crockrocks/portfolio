@@ -1,0 +1,32 @@
+import { projects } from "../content";
+import Section from "./Section";
+
+export default function Projects() {
+  return (
+    <Section id="projects" index="02" title="projects" note="drawn as the systems they are">
+      <div className="space-y-14">
+        {projects.map((p) => (
+          <article key={p.name}>
+            {/* On phones the diagram keeps a readable size and scrolls sideways */}
+            <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+              <a href={p.repo} target="_blank" rel="noreferrer" className="group block min-w-[680px]">
+                <img
+                  src={p.diagram}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="w-full rounded-[14px] ring-1 ring-transparent transition group-hover:ring-lav/60"
+                />
+              </a>
+            </div>
+            <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-10">
+              <p className="max-w-3xl leading-relaxed text-fg/80">{p.blurb}</p>
+              <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost shrink-0 self-start">
+                code ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
