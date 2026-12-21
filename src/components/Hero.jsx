@@ -1,24 +1,68 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { dailyFrame, profile } from "../content";
 import Viewfinder from "./Viewfinder";
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// The frame's own date, as the SVG prints it ("DAILY FRAME 2026-12-22").
+function frameDate(svg) {
+  const m = svg.match(/DAILY FRAME (\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : null;
+}
+
+// Days between the frame's date and today, both in UTC (the Action runs on UTC dates).
+function ageInDays(date) {
+  const today = new Date().toISOString().slice(0, 10);
+  return Math.round((Date.parse(today) - Date.parse(date)) / DAY_MS);
+}
+
 function DailyFrame() {
+  const [frame, setFrame] = useState(null); // { url, date } once loaded
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    // Fetch the SVG once and show it from a blob URL, so its date can be read without a second download.
+    let url;
+    fetch(dailyFrame.src)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`status ${r.status}`))))
+      .then((svg) => {
+        url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+        setFrame({ url, date: frameDate(svg) });
+      })
+      .catch(() => setFailed(true));
+    return () => url && URL.revokeObjectURL(url);
+  }, []);
+
   if (failed) return null; // GitHub unreachable: the hero still reads fine without it
+  if (!frame) return <div className="mt-12 aspect-[1000/740] w-full rounded-[14px] bg-panel" aria-hidden="true" />;
+
+  // The scheduled run lands mid-morning UTC, so yesterday's frame is normal until then.
+  const age = frame.date ? ageInDays(frame.date) : null;
+  const stale = age === null || age > 1;
   return (
     <figure className="mt-12">
       <a href={dailyFrame.repo} target="_blank" rel="noreferrer" className="block">
         <img
-          src={dailyFrame.src}
+          src={frame.url}
           alt="Today's frame: an object detector's boxes and a vision-language model's caption over Wikimedia Commons' picture of the day"
           className="w-full rounded-[14px]"
-          onError={() => setFailed(true)}
         />
       </a>
       <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted">
-        <span className="text-lime">live</span> · RF-DETR and Qwen3-VL look at Wikimedia’s picture of the day. A GitHub
-        Action redraws this every morning, and every box and caption is the models’ own output.
+        {stale ? (
+          <span className="text-fg">paused</span>
+        ) : (
+          <span className="text-lime">live</span>
+        )}
+        {frame.date && (
+          <>
+            {" "}· frame of {frame.date}
+            {stale && `, ${age} days old`}
+          </>
+        )}
+        {" "}· RF-DETR and Qwen3-VL look at Wikimedia’s picture of the day. A GitHub Action redraws this every
+        morning, and every box and caption is the models’ own output.
       </figcaption>
     </figure>
   );

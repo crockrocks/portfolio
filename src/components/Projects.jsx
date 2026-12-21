@@ -1,4 +1,4 @@
-import { projects } from "../content";
+import { earlier, projects } from "../content";
 import Section from "./Section";
 
 export default function Projects() {
@@ -26,6 +26,20 @@ export default function Projects() {
             </div>
           </article>
         ))}
+      </div>
+      <div className="mt-14 border-t border-line pt-6">
+        <p className="hud">earlier</p>
+        <ul className="mt-3 space-y-2">
+          {earlier.map((e) => (
+            <li key={e.name} className="font-mono text-sm text-muted">
+              <a href={e.repo} target="_blank" rel="noreferrer" className="text-fg hover:text-lav">
+                {e.name} ↗
+              </a>
+              <span className="mx-2">·</span>
+              {e.line}
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

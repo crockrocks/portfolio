@@ -80,13 +80,13 @@ export const projects = [
     alt: "Pipeline: company and industry, researcher with web search, use-case writer, resource finder with Kaggle, Hugging Face and papers, report",
     repo: "https://github.com/crockrocks/Business_Use_Case",
   },
+];
+
+// Older work, listed in one line each below the projects.
+export const earlier = [
   {
     name: "BUD",
-    blurb:
-      "My first project: an AI companion you chat with as different characters. A Flutter app with two Python " +
-      "model services, and a React web version with Firebase sign-in.",
-    diagram: "/diagrams/project-bud-dark.svg",
-    alt: "Pipeline: Flutter app to character and emotion models; React web to Firebase sign-in to a personality quiz",
+    line: "my first project: an AI companion app in Flutter with two Python model services, plus a React web version",
     repo: "https://github.com/crockrocks/BUD",
   },
 ];
