@@ -53,6 +53,16 @@ export const work = [
 // Same projects and diagrams as the GitHub README (scripts/cards.py there draws them).
 export const projects = [
   {
+    name: "daily-frame",
+    blurb:
+      "The live frame at the top of this page. Every morning a GitHub Action runs RF-DETR on Wikimedia's picture " +
+      "of the day, asks Qwen3-VL 2B (llama.cpp on the CI runner) for a caption, has it grade that caption against " +
+      "the human one through a JSON schema, and commits fresh SVGs. No paid APIs, no servers.",
+    diagram: "/diagrams/project-daily-frame-dark.svg",
+    alt: "Pipeline: GitHub Actions cron, picture of the day with a no-repeat history, RF-DETR Nano, Qwen3-VL 2B on llama.cpp with a JSON-schema self-grade, SVG and README commit",
+    repo: "https://github.com/crockrocks/crockrocks",
+  },
+  {
     name: "InterviewAssist",
     blurb:
       "Candidate screening as a 7-step LangGraph agent. Hybrid dense + BM25 retrieval over Qdrant, a relevance " +
