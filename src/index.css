@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -15,6 +16,12 @@ body {
 }
 
 @layer components {
+  .diagram-scroll {
+    @apply overflow-x-auto;
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.frame') transparent;
+  }
+
   .hud {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-muted;
   }

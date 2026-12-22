@@ -10,9 +10,9 @@ function Diagram({ project }) {
       className="w-full rounded-[14px] ring-1 ring-transparent transition group-hover:ring-lav/60"
     />
   );
-  if (!project.repo) return <div className="min-w-[680px]">{image}</div>;
+  if (!project.repo) return <div className="min-w-[640px]">{image}</div>;
   return (
-    <a href={project.repo} target="_blank" rel="noreferrer" className="group block min-w-[680px]">
+    <a href={project.repo} target="_blank" rel="noreferrer" className="group block min-w-[640px]">
       {image}
     </a>
   );
@@ -25,7 +25,7 @@ export default function Projects() {
         {projects.map((p) => (
           <article key={p.name}>
             {/* On phones the diagram keeps a readable size and scrolls sideways */}
-            <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+            <div className="diagram-scroll -mx-5 px-5 md:mx-0 md:px-0">
               <Diagram project={p} />
             </div>
             <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-10">
