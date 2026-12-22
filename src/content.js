@@ -66,11 +66,11 @@ export const projects = [
   {
     name: "WSmartBuy",
     blurb:
-      "Tell it your style and a Qwen stylist turns that into live Google Shopping picks, then you try them on. " +
-      "Try-on is self-hosted: FASHN VTON 1.5 on my own AMD GPU, about 23 seconds an image. I chose it after " +
+      "Tell it your style or show it a photo, and Gemma 4 turns that into live Google Shopping picks you can try on. " +
+      "Both models run on my own AMD GPU. Try-on is FASHN VTON 1.5, about 23 seconds an image; I chose it after " +
       "running it against CatVTON and Leffa on the same photos.",
     diagram: "/diagrams/project-wsmartbuy-dark.svg",
-    alt: "Pipeline: your question, Qwen3.8 stylist, Google Shopping with a MongoDB cache, FASHN VTON 1.5 on my own GPU together with your photo, a picture of you wearing it",
+    alt: "Pipeline: your question, Gemma 4 stylist on my own GPU, Google Shopping with a MongoDB cache, FASHN VTON 1.5 on the same GPU together with your photo, a picture of you wearing it",
   },
   {
     name: "InterviewAssist",
