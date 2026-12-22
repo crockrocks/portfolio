@@ -50,7 +50,8 @@ export const work = [
   },
 ];
 
-// Same projects and diagrams as the GitHub README (scripts/cards.py there draws them).
+// Diagrams are drawn by scripts/cards.py in crockrocks/crockrocks. A project without a repo shows
+// "private repo" instead of a code link.
 export const projects = [
   {
     name: "daily-frame",
@@ -63,22 +64,23 @@ export const projects = [
     repo: "https://github.com/crockrocks/crockrocks",
   },
   {
-    name: "InterviewAssist",
+    name: "WSmartBuy",
     blurb:
-      "Candidate screening as a 7-step LangGraph agent. Hybrid dense + BM25 retrieval over Qdrant, a relevance " +
-      "grader that rewrites weak queries and retries, and RAGAS scores logged to MLflow on every run.",
-    diagram: "/diagrams/project-interviewassist-dark.svg",
-    alt: "Pipeline: screening request, intent router, resume screener, dense plus BM25 retrieval, relevance grader with a query-rewrite loop, score, RAGAS to MLflow",
-    repo: "https://github.com/crockrocks/InterviewAssist",
+      "Tell it your style and a Qwen stylist turns that into live Google Shopping picks, then you try them on. " +
+      "Try-on is self-hosted: FASHN VTON 1.5 on my own AMD GPU, about 23 seconds an image. I chose it after " +
+      "running it against CatVTON and Leffa on the same photos.",
+    diagram: "/diagrams/project-wsmartbuy-dark.svg",
+    alt: "Pipeline: your question, Qwen3.8 stylist, Google Shopping with a MongoDB cache, FASHN VTON 1.5 on my own GPU together with your photo, a picture of you wearing it",
   },
   {
-    name: "Business_Use_Case",
+    name: "InterviewAssist",
     blurb:
-      "Three agents turn a company name into a report on where AI and ML would pay off: one researches the " +
-      "company, one writes use cases, one finds datasets, models and papers for each.",
-    diagram: "/diagrams/project-business_use_case-dark.svg",
-    alt: "Pipeline: company and industry, researcher with web search, use-case writer, resource finder with Kaggle, Hugging Face and papers, report",
-    repo: "https://github.com/crockrocks/Business_Use_Case",
+      "An applicant tracker where every AI score quotes the résumé line that earned it. A LangGraph agent searches " +
+      "each résumé per criterion, rewrites weak queries and rates the evidence; plain code checks the quotes and " +
+      "works out the score. RAGAS checks a sample, logged to MLflow.",
+    diagram: "/diagrams/project-interviewassist-dark.svg",
+    alt: "Pipeline: résumé PDF, redact and index, dense plus BM25 retrieval, evidence check with a query-rewrite loop, rate and quote, checked score, RAGAS to MLflow",
+    repo: "https://github.com/crockrocks/InterviewAssist",
   },
 ];
 
