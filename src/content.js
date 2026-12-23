@@ -4,7 +4,7 @@ export const profile = {
   name: "Harsh Pant",
   role: "software engineer",
   focus: "computer vision · ML · LLM systems",
-  now: "exploring new trends in AI",
+  now: "running open models on my own GPU",
   place: "noida, india",
   intro:
     "I build software around models: vision pipelines, LLM agents, and the evals that keep both honest. " +
@@ -12,6 +12,8 @@ export const profile = {
   email: "harshpant3703@gmail.com",
   github: "https://github.com/crockrocks",
   linkedin: "https://www.linkedin.com/in/crockrocks/",
+  // Role-level PDF: no phone, notice period, client names or internal numbers.
+  resume: "/Harsh_Pant_Resume.pdf",
 };
 
 // Redrawn every morning by the GitHub Action in crockrocks/crockrocks.
@@ -38,7 +40,7 @@ export const work = [
     from: "2024-01",
     to: "2024-06",
     summary: "Applied AI prototypes across vision, generative AI and speech, packaged as deployable APIs.",
-    tags: ["Stable Diffusion", "ComfyUI", "LoRA", "FastAPI", "MLflow"],
+    tags: ["Stable Diffusion", "ComfyUI", "LoRA", "FastAPI"],
   },
   {
     company: "ResoluteAI Software",

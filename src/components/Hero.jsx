@@ -95,6 +95,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="btn-lav">see projects</a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost">resume ↗</a>
             <a href="#contact" className="btn-ghost">get in touch</a>
           </div>
         </motion.div>
