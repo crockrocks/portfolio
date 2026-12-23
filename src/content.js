@@ -52,6 +52,11 @@ export const work = [
   },
 ];
 
+// The live demos run on my own PC (previews/ there), published with Tailscale Funnel only while I
+// have them switched on. The page asks `health` and shows the demo link only if it answers.
+const previews = "https://the-monster.tailc14f02.ts.net";
+const demo = (path, health) => ({ url: `${previews}/${path}/`, health: `${previews}/${path}/${health}` });
+
 // Diagrams are drawn by scripts/cards.py in crockrocks/crockrocks. A project without a repo shows
 // "private repo" instead of a code link.
 export const projects = [
@@ -73,6 +78,8 @@ export const projects = [
       "running it against CatVTON and Leffa on the same photos.",
     diagram: "/diagrams/project-wsmartbuy-dark.svg",
     alt: "Pipeline: your question, Gemma 4 stylist on my own GPU, Google Shopping with a MongoDB cache, FASHN VTON 1.5 on the same GPU together with your photo, a picture of you wearing it",
+    repo: "https://github.com/crockrocks/wsmartbuy",
+    demo: demo("wsmartbuy", "health"),
   },
   {
     name: "InterviewAssist",
@@ -83,6 +90,7 @@ export const projects = [
     diagram: "/diagrams/project-interviewassist-dark.svg",
     alt: "Pipeline: résumé PDF, redact and index, dense plus BM25 retrieval, evidence check with a query-rewrite loop, rate and quote, checked score, RAGAS to MLflow",
     repo: "https://github.com/crockrocks/InterviewAssist",
+    demo: demo("interviewassist", "api/health"),
   },
 ];
 

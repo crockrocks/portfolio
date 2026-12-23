@@ -1,5 +1,40 @@
-import { earlier, projects } from "../content";
+import { useEffect, useState } from "react";
+import { earlier, profile, projects } from "../content";
 import Section from "./Section";
+
+// The demo's host is usually off, so only link to it once it has answered.
+function Demo({ name, demo }) {
+  const [live, setLive] = useState(null);
+
+  useEffect(() => {
+    let current = true;
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 6000);
+    fetch(demo.health, { signal: abort.signal, cache: "no-store" })
+      .then((r) => current && setLive(r.ok))
+      .catch(() => current && setLive(false))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      current = false;
+      clearTimeout(timer);
+      abort.abort();
+    };
+  }, [demo.health]);
+
+  if (live === null) return <span className="hud">checking demo…</span>;
+  if (live) {
+    return (
+      <a href={demo.url} target="_blank" rel="noreferrer" className="btn-lav">
+        live demo ↗
+      </a>
+    );
+  }
+  return (
+    <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Demo of ${name}`)}`} className="hud hover:text-lav">
+      demo is off · ask me to start it
+    </a>
+  );
+}
 
 function Diagram({ project }) {
   const image = (
@@ -30,13 +65,16 @@ export default function Projects() {
             </div>
             <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-10">
               <p className="max-w-3xl leading-relaxed text-fg/80">{p.blurb}</p>
-              {p.repo ? (
-                <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost shrink-0 self-start">
-                  code ↗
-                </a>
-              ) : (
-                <span className="hud shrink-0 self-start">private repo</span>
-              )}
+              <div className="flex shrink-0 flex-wrap items-center gap-3 self-start md:flex-col md:items-end">
+                {p.demo && <Demo name={p.name} demo={p.demo} />}
+                {p.repo ? (
+                  <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost">
+                    code ↗
+                  </a>
+                ) : (
+                  <span className="hud">private repo</span>
+                )}
+              </div>
             </div>
           </article>
         ))}
