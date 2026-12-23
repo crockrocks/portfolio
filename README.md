@@ -11,6 +11,34 @@ My portfolio site: a single page in the same viewfinder style and lavender/lime 
 - **Projects.** Each one drawn as a system diagram, in the same style as the GitHub profile (`public/diagrams/`, drawn with `scripts/cards.py` from the profile repo).
 - **Contact.** A form that posts to [FormSubmit](https://formsubmit.co), plus email and links.
 
+## Architecture
+
+A static single-page app. Everything live on it is fetched by the visitor's browser.
+
+```mermaid
+flowchart TB
+  subgraph BUILD["Daily, in GitHub Actions"]
+    FRAME["Profile repo redraws<br/>the daily frame"]
+  end
+  RAW["raw.githubusercontent.com<br/>frame SVG"]
+  VERCEL["Vercel<br/>static React build"]
+  BROWSER["Visitor's browser"]
+  MAIL["FormSubmit<br/>contact form"]
+  subgraph PC["My PC, only when switched on"]
+    FUNNEL["Tailscale Funnel"] --> GATE["nginx gateway"]
+    GATE --> WSB["WSmartBuy"]
+    GATE --> IA["InterviewAssist"]
+  end
+
+  FRAME --> RAW
+  VERCEL -->|page| BROWSER
+  RAW -->|"today's frame"| BROWSER
+  BROWSER -->|message| MAIL
+  BROWSER -->|"health check, then demo link"| FUNNEL
+```
+
+Each live project asks its demo's health endpoint first. It shows "live demo" only if that answers, and "demo is off" otherwise, so the site never links to a dead page.
+
 ## Stack
 
 React 18, Vite 6, Tailwind CSS 3 and Framer Motion. Static build, deployed on Vercel from `main`.
